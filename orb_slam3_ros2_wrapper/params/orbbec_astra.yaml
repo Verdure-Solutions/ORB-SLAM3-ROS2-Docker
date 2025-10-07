@@ -11,17 +11,20 @@ Camera.type: "PinHole"
 # Camera.fy: 528.433756558705
 # Camera.cx: 320.5
 # Camera.cy: 240.5
-Camera.fx: 478.9118347167969
-Camera.fy: 478.9118347167969
-Camera.cx: 330.0350341796875
-Camera.cy: 248.18951416015625
-
+# Camera.fx: 478.9118347167969
+# Camera.fy: 478.9118347167969
+# Camera.cx: 330.0350341796875
+# Camera.cy: 248.18951416015625
+Camera.fx: 617.201
+Camera.fy: 617.362
+Camera.cx: 324.637
+Camera.cy: 242.462
 
 # distortion parameters
-Camera.k1: -0.0217606
-Camera.k2: 0.0456226
-Camera.p1: -0.000758527
-Camera.p2: 0.000665947
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
 Camera.k3: 0.0
 
 Camera.width: 640
@@ -31,7 +34,7 @@ Camera.height: 480
 Camera.fps: 30.0
 
 # IR projector baseline times fx (aprox.)
-Camera.bf: 37.0
+Camera.bf: 46.01
 
 # Color order of the images (0: BGR, 1: RGB. It is ignored if images are grayscale)
 Camera.RGB: 1
@@ -47,20 +50,20 @@ Tbc: !!opencv-matrix
    rows: 4
    cols: 4
    dt: f
-   data: [-0.9995250378696743, 0.0075019185074052044, -0.02989013031643309, 0.045574835649698026, 
-          0.029615343885863205, -0.03439736061393144, -0.998969345370175, -0.071161801837997044,
-         -0.008522328211654736, -0.9993800792498829, 0.03415885127385616, -0.044681254117144367,
-          0.0, 0.0, 0.0, 1.0]
+   data: [1.0, 0.0, 0.0, -0.005,
+          0.0, 1.0, 0.0, -0.005,
+          0.0, 0.0, 1.0,  0.0117,
+          0.0, 0.0, 0.0,  1.0]
 
 # Do not insert KFs when recently lost
-InsertKFsWhenLost: 1
+InsertKFsWhenLost: 0
 
 # IMU noise (Use those from VINS-mono)
-IMU.NoiseGyro: 1e-2 # 3 # 2.44e-4 #1e-3 # rad/s^0.5
-IMU.NoiseAcc: 1e-1 #2 # 1.47e-3 #1e-2 # m/s^1.5
+IMU.NoiseGyro: 1e-3 # 3 # 2.44e-4 #1e-3 # rad/s^0.5
+IMU.NoiseAcc: 1e-2 #2 # 1.47e-3 #1e-2 # m/s^1.5
 IMU.GyroWalk: 1e-6 # rad/s^1.5
 IMU.AccWalk: 1e-4 # m/s^2.5
-IMU.Frequency: 92
+IMU.Frequency: 200
 
 #--------------------------------------------------------------------------------------------
 # ORB Parameters
@@ -88,12 +91,11 @@ ORBextractor.minThFAST: 7
 Viewer.KeyFrameSize: 0.05
 Viewer.KeyFrameLineWidth: 1
 Viewer.GraphLineWidth: 0.9
-Viewer.PointSize:2
+Viewer.PointSize: 2
 Viewer.CameraSize: 0.08
 Viewer.CameraLineWidth: 3
 Viewer.ViewpointX: 0
 Viewer.ViewpointY: -0.7
-Viewer.ViewpointZ: -1.8
+Viewer.ViewpointZ: -3.5
 Viewer.ViewpointF: 500
 System.SaveAtlasToFile: ./atlas
-
